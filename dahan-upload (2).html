@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دهان — حاسبة كمية الدهان واللترات للحيطان | Eng Amer Karim · AK125</title>
+<meta name="description" content="حاسبة دهان: مساحة الحيطان بعد خصم الأبواب والشبابيك، عدد الأوجه، اللترات المطلوبة، عدد العلب والتكلفة. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0a0a10;--card:#17161f;--line:#302e3d;--ink:#f5f2ff;--dim:#a9a3bf;
+    --paint:#ff7ab8;--blue:#6fb7ff;--good:#4fe08a;--warn:#ffc457;--bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 640px at 30% -10%,#2b1f3a 0%,var(--bg) 62%) fixed;
+    color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--paint);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  header.top{position:sticky;top:0;z-index:40;background:rgba(10,10,16,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .badge{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;
+    justify-content:center;background:linear-gradient(135deg,var(--paint),var(--blue));
+    color:#160a13;font-weight:800;font-size:13px;direction:ltr}
+  .brand .tag{color:var(--dim);font-weight:500;font-size:13px}
+  nav.links{display:flex;gap:14px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.links a{color:var(--dim);font-size:14px;padding:6px 2px;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--paint);text-decoration:none}
+  .snd{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;
+    padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+  .snd.on{background:var(--paint);color:#160a13;border-color:var(--paint);font-weight:700}
+  .hero{padding:24px 0 4px}
+  .scene{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,#1d1729,#0b0a12);box-shadow:0 24px 60px -34px rgba(255,122,184,.45)}
+  #scene{display:block;width:100%;height:300px}
+  .hud{position:absolute;inset-inline-start:14px;top:12px;display:flex;gap:14px;font-size:12px;
+    color:var(--dim);direction:ltr;flex-wrap:wrap}
+  .hud b{color:var(--paint);font-variant-numeric:tabular-nums}
+  .cap{position:absolute;inset-inline-end:14px;bottom:10px;font-size:12px;color:var(--dim);
+    background:rgba(11,10,18,.78);padding:4px 10px;border-radius:999px}
+  h1{font-size:clamp(30px,5.2vw,50px);margin:24px 0 6px;letter-spacing:-.5px}
+  h1 .dot{color:var(--paint)}
+  .sub{color:var(--dim);font-size:clamp(14px,2.1vw,17px);max-width:62ch;margin:0 0 6px}
+  section{padding:32px 0}
+  h2{font-size:clamp(20px,3vw,26px);margin:0 0 4px}
+  h2 small{display:block;color:var(--dim);font-size:13px;font-weight:400;margin-top:4px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:70ch}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .panel{background:linear-gradient(180deg,var(--card),#111018);border:1px solid var(--line);
+    border-radius:16px;padding:18px}
+  .panel h3{margin:0 0 14px;font-size:15px;color:var(--dim);font-weight:600}
+  .field{margin-bottom:16px}
+  .field .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+  .field label{font-size:14px}
+  .field .val{font-weight:700;color:var(--paint);font-size:15px;direction:ltr;unicode-bidi:isolate;
+    font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--paint) var(--p,50%),#2d2a3b var(--p,50%));outline:none;direction:ltr}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:#fff0f8;border:3px solid var(--paint);cursor:pointer;box-shadow:0 0 0 4px rgba(255,122,184,.16)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff0f8;
+    border:3px solid var(--paint);cursor:pointer}
+  select{width:100%;padding:10px 12px;border-radius:10px;background:#141320;color:var(--ink);
+    border:1px solid var(--line);font:inherit;font-size:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:#111018;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{font-size:12px;color:var(--dim);margin-bottom:2px}
+  .stat .v{font-size:21px;font-weight:800;direction:ltr;unicode-bidi:isolate;text-align:right;
+    font-variant-numeric:tabular-nums}
+  .stat .u{font-size:12px;color:var(--dim);font-weight:500}
+  .verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;border:1px solid var(--line);
+    background:#111018}
+  .verdict.ok{border-color:rgba(79,224,138,.45);background:rgba(79,224,138,.08)}
+  .verdict.warn{border-color:rgba(255,196,87,.45);background:rgba(255,196,87,.08)}
+  .verdict.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+  .verdict b{direction:ltr;unicode-bidi:isolate}
+  .chartbox{margin-top:18px}
+  #chart{display:block;width:100%;height:260px;border:1px solid var(--line);border-radius:14px;background:#0d0c14}
+  .legend{display:flex;gap:16px;color:var(--dim);font-size:12px;margin-top:8px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fcard{background:linear-gradient(180deg,var(--card),#111018);border:1px solid var(--line);
+    border-radius:14px;padding:16px}
+  .fcard h4{margin:0 0 8px;font-size:14px;color:var(--paint)}
+  .fcard .eq{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;
+    background:#0d0c14;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;
+    color:#ffd9ec;overflow-x:auto;white-space:nowrap}
+  .fcard p{color:var(--dim);font-size:13px;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;font-size:12px}
+  td.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .about ul{color:var(--dim);font-size:14px;padding-inline-start:20px;margin:0}
+  .about li{margin-bottom:8px}
+  .pill{display:inline-block;font-size:12px;color:var(--paint);border:1px solid rgba(255,122,184,.45);
+    border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  footer{border-top:1px solid var(--line);margin-top:18px;padding:22px 0 40px;color:var(--dim);font-size:13px}
+  footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+  footer .fl{display:flex;gap:14px;flex-wrap:wrap}
+  @media (max-width:860px){
+    .calc,.grid3,.about{grid-template-columns:1fr}
+    #scene{height:230px}
+  }
+  @media (max-width:420px){.stats{grid-template-columns:1fr}nav.links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="badge">AK</span>
+      <span>Eng Amer Karim <span class="tag">· AK125</span></span></div>
+    <nav class="links">
+      <a href="#calc">الحاسبة</a><a href="#formulas">المعادلات</a>
+      <a href="#guide">التغطية</a><a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="snd" type="button">صوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="scene">
+      <canvas id="scene"></canvas>
+      <div class="hud">
+        <span>area = <b id="hudA">0.0</b> m²</span>
+        <span>liters = <b id="hudL">0.0</b></span>
+        <span>cans = <b id="hudN">0</b></span>
+      </div>
+      <div class="cap">حيطة بتتدّهن — الرول بيتحرك بعدد الأوجه واللترات الحقيقية</div>
+    </div>
+  </div>
+
+  <h1>دهان<span class="dot">.</span></h1>
+  <p class="sub">حاسبة دهان: محيط الغرفة وارتفاعها، وتخصم الأبواب والشبابيك، وتحدد عدد الأوجه وتغطية الدهان، وتطلع اللترات المطلوبة وعدد العلب والتكلفة التقديرية.</p>
+
+  <section id="calc">
+    <div class="calc">
+      <div class="panel">
+        <h3>المدخلات</h3>
+        <div class="field">
+          <div class="row"><label for="per">محيط الغرفة</label><span class="val"><span id="perV">14.0</span> m</span></div>
+          <input type="range" id="per" min="6" max="40" step="0.5" value="14">
+        </div>
+        <div class="field">
+          <div class="row"><label for="h">ارتفاع الحيطة</label><span class="val"><span id="hV">2.8</span> m</span></div>
+          <input type="range" id="h" min="2.2" max="4.5" step="0.1" value="2.8">
+        </div>
+        <div class="field">
+          <div class="row"><label for="op">مساحة الأبواب والشبابيك</label><span class="val"><span id="opV">4.6</span> m²</span></div>
+          <input type="range" id="op" min="0" max="25" step="0.1" value="4.6">
+        </div>
+        <div class="field">
+          <div class="row"><label for="co">عدد الأوجه</label><span class="val"><span id="coV">2</span></span></div>
+          <input type="range" id="co" min="1" max="4" step="1" value="2">
+        </div>
+        <div class="field">
+          <div class="row"><label for="cv">تغطية الدهان</label><span class="val"><span id="cvV">10</span> m²/L</span></div>
+          <input type="range" id="cv" min="6" max="16" step="0.5" value="10">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="row"><label for="bk">حجم العلبة</label></div>
+          <select id="bk"></select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>النتائج</h3>
+        <div class="stats">
+          <div class="stat"><div class="k">مساحة الحيطان</div><div class="v"><span id="rA">0.0</span> <span class="u">m²</span></div></div>
+          <div class="stat"><div class="k">المساحة × الأوجه</div><div class="v"><span id="rT">0.0</span> <span class="u">m²</span></div></div>
+          <div class="stat"><div class="k">الدهان المطلوب</div><div class="v"><span id="rL">0.0</span> <span class="u">L</span></div></div>
+          <div class="stat"><div class="k">عدد العلب</div><div class="v" id="rN">0</div></div>
+          <div class="stat"><div class="k">اللترات المشتراة</div><div class="v"><span id="rLB">0</span> <span class="u">L</span></div></div>
+          <div class="stat"><div class="k">فايض</div><div class="v"><span id="rEx">0.0</span> <span class="u">L</span></div></div>
+        </div>
+        <div class="verdict" id="verdict">—</div>
+      </div>
+    </div>
+
+    <div class="chartbox">
+      <canvas id="chart"></canvas>
+      <div class="legend">
+        <span><i style="background:#ff7ab8"></i>اللترات المطلوبة مع مساحة الحيطان</span>
+        <span><i style="background:#6fb7ff"></i>حيطانك الحالية</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="formulas">
+    <h2>المعادلات المستخدمة <small>حساب مباشر للمساحة والكمية</small></h2>
+    <div class="grid3">
+      <div class="fcard"><h4>مساحة الحيطان</h4>
+        <div class="eq">A = perimeter × height − openings</div>
+        <p>بنخصم مساحة الأبواب والشبابيك لأنها مش بتتدّهن.</p></div>
+      <div class="fcard"><h4>المساحة الكلية</h4>
+        <div class="eq">A_total = A × coats</div>
+        <p>وجهين هما المعتاد، ووجه واحد للتجديد الخفيف.</p></div>
+      <div class="fcard"><h4>اللترات</h4>
+        <div class="eq">L = A_total / coverage</div>
+        <p>التغطية بالمتر المربع لكل لتر، وبتختلف بين الدهان المطفي واللامع.</p></div>
+      <div class="fcard"><h4>عدد العلب</h4>
+        <div class="eq">cans = ⌈ L / can_size ⌉</div>
+        <p>التقريب لأعلى — العلبة الزيادة أرخص من رجوع تاني للمحل.</p></div>
+      <div class="fcard"><h4>الفايض</h4>
+        <div class="eq">extra = cans × size − L</div>
+        <p>الفايض يفيد للتشطيب والتلفيات الصغيرة بعد كده.</p></div>
+      <div class="fcard"><h4>تقدير سريع</h4>
+        <div class="eq">1 L ≈ 10 m² / coat</div>
+        <p>ده متوسط شائع للدهان البلاستيك المطفي.</p></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <h2>التغطية <small>أرقام تقريبية حسب نوع الدهان</small></h2>
+    <table>
+      <thead><tr><th>النوع</th><th>التغطية</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>بلاستيك مطفي</td><td class="num">10 – 12 m²/L</td><td>الأكثر استخدامًا</td></tr>
+        <tr><td>بلاستيك لامع</td><td class="num">11 – 13 m²/L</td><td>قابل للغسيل</td></tr>
+        <tr><td>دهان أساس (برايمر)</td><td class="num">8 – 10 m²/L</td><td>وجه واحد قبل الدهان</td></tr>
+        <tr><td>دهان خارجي</td><td class="num">6 – 8 m²/L</td><td>سماكة أعلى</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="about">
+    <h2>عن المشروع</h2>
+    <div class="about">
+      <div>
+        <span class="pill">Eng Amer Karim · AK125</span>
+        <p class="lead">دهان بيوفر عليك مشوارين للمحل: مرة عشان تعرف هتحتاج كام لتر، ومرة عشان ترجع تجيب علبة زيادة. الحاسبة بتشتغل في المتصفح بالكامل.</p>
+        <ul>
+          <li>الخصم بيشمل الأبواب والشبابيك، وده اللي بيتنسى في التقدير السريع.</li>
+          <li>بتشوف الفايض بعد التقريب لأعلى، فتعرف لو العلبة الصغيرة تكفي.</li>
+          <li>المشهد بيوضّح عدد الأوجه والكمية على الحيطة نفسها.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>افتراضات</h3>
+        <table><tbody>
+          <tr><td>محيط الغرفة</td><td class="num">6 – 40 m</td></tr>
+          <tr><td>ارتفاع الحيطة</td><td class="num">2.2 – 4.5 m</td></tr>
+          <tr><td>علب متاحة</td><td class="num">1 / 4 / 9 / 18 L</td></tr>
+          <tr><td>الحساب</td><td class="num">بدون سقف</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Eng Amer Karim · AK125</strong> — دهان، حاسبة كمية الدهان.</div>
+    <div class="fl">
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a>
+      <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">يوتيوب</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+
+  var CANS = [1, 4, 9, 18];
+  var state = { per: 14, h: 2.8, op: 4.6, coats: 2, cov: 10, can: 2 };
+  var last = null;
+
+  var el = function(id){ return document.getElementById(id); };
+  var perEl = el("per"), hEl = el("h"), opEl = el("op"), coEl = el("co"), cvEl = el("cv"), bkEl = el("bk");
+
+  CANS.forEach(function(c, i){
+    var o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = c + " لتر";
+    bkEl.appendChild(o);
+  });
+
+  function compute(){
+    var gross = state.per * state.h;
+    var area = Math.max(0.1, gross - state.op);
+    var total = area * state.coats;
+    var liters = total / state.cov;
+    var size = CANS[state.can];
+    var cans = Math.max(1, Math.ceil(liters / size));
+    return { gross: gross, area: area, total: total, liters: liters,
+             cans: cans, size: size, bought: cans * size,
+             extra: cans * size - liters, per: state.per, h: state.h,
+             coats: state.coats, cov: state.cov };
+  }
+
+  function paintRange(input){
+    var pc = (input.value - input.min) / (input.max - input.min) * 100;
+    input.style.setProperty("--p", pc + "%");
+  }
+
+  function syncInputs(){
+    perEl.value = String(state.per); hEl.value = String(state.h);
+    opEl.value = String(state.op); coEl.value = String(state.coats);
+    cvEl.value = String(state.cov); bkEl.value = String(state.can);
+    paintRange(perEl); paintRange(hEl); paintRange(opEl); paintRange(coEl); paintRange(cvEl);
+    el("perV").textContent = state.per.toFixed(1);
+    el("hV").textContent = state.h.toFixed(1);
+    el("opV").textContent = state.op.toFixed(1);
+    el("coV").textContent = String(state.coats);
+    el("cvV").textContent = state.cov.toFixed(1);
+  }
+
+  function render(){
+    var r = compute();
+    last = r;
+    el("rA").textContent = r.area.toFixed(1);
+    el("rT").textContent = r.total.toFixed(1);
+    el("rL").textContent = r.liters.toFixed(1);
+    el("rN").textContent = String(r.cans);
+    el("rLB").textContent = String(r.bought);
+    el("rEx").textContent = r.extra.toFixed(1);
+
+    el("hudA").textContent = r.area.toFixed(1);
+    el("hudL").textContent = r.liters.toFixed(1);
+    el("hudN").textContent = String(r.cans);
+
+    var v = el("verdict"), cls, msg;
+    if (r.extra > r.size * 0.6) {
+      cls = "warn";
+      msg = "هتشتري <b>" + r.bought + " لتر</b> ومحتاج <b>" + r.liters.toFixed(1) + " لتر</b> بس — الفايض <b>" + r.extra.toFixed(1) + " لتر</b>، جرّب علبة أصغر.";
+    } else {
+      cls = "ok";
+      msg = "محتاج <b>" + r.liters.toFixed(1) + " لتر</b> لمساحة <b>" + r.area.toFixed(1) + " m²</b> × <b>" + r.coats + "</b> وجه — يعني <b>" + r.cans + "</b> علبة × " + r.size + " لتر.";
+    }
+    v.className = "verdict " + cls;
+    v.innerHTML = msg;
+
+    drawChart(r);
+  }
+
+  /* ---------- scene ---------- */
+  var sc = el("scene"), sctx = sc.getContext("2d");
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var t0 = performance.now(), rollT = 0, drips = [];
+
+  function sizeScene(){
+    var rect = sc.getBoundingClientRect();
+    W = Math.max(320, rect.width); H = Math.max(200, rect.height);
+    sc.width = Math.round(W * dpr); sc.height = Math.round(H * dpr);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drips = [];
+    for (var i = 0; i < 18; i++) drips.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 1.6 });
+  }
+
+  function drawScene(now){
+    var dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    if (!last) last = compute();
+
+    sctx.clearRect(0, 0, W, H);
+    var bg = sctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#1d1729"); bg.addColorStop(1, "#0b0a12");
+    sctx.fillStyle = bg; sctx.fillRect(0, 0, W, H);
+
+    // wall
+    var wx = W * 0.14, wy = H * 0.18, ww = W * 0.56, wh = H * 0.58;
+    sctx.fillStyle = "#2a2438";
+    sctx.fillRect(wx, wy, ww, wh);
+    sctx.strokeStyle = "#3d3550"; sctx.lineWidth = 2;
+    sctx.strokeRect(wx, wy, ww, wh);
+
+    // painted area grows with progress
+    rollT = (rollT + dt * (0.12 + Math.min(0.5, last.liters / 40))) % 1;
+    var painted = Math.min(1, 0.15 + rollT);
+    var g = sctx.createLinearGradient(wx, wy, wx, wy + wh);
+    g.addColorStop(0, "#ff9ccb"); g.addColorStop(1, "#e86aa8");
+    sctx.fillStyle = g;
+    sctx.fillRect(wx + 3, wy + 3, (ww - 6) * painted, wh - 6);
+
+    // roller
+    var rx = wx + 3 + (ww - 6) * painted;
+    var ry = wy + wh * 0.45;
+    sctx.fillStyle = "#f5f2ff";
+    sctx.fillRect(rx - 5, ry - 26, 10, 52);
+    sctx.strokeStyle = "#8f87a8"; sctx.lineWidth = 2;
+    sctx.strokeRect(rx - 5, ry - 26, 10, 52);
+    sctx.beginPath(); sctx.moveTo(rx, ry + 26); sctx.lineTo(rx + 18, ry + 60);
+    sctx.stroke();
+
+    // paint can (right)
+    var cx = W * 0.82, cy = H * 0.60, cw = 62, chh = 76;
+    sctx.fillStyle = "#332c46";
+    sctx.fillRect(cx - cw / 2, cy, cw, chh);
+    sctx.strokeStyle = "#4a4060"; sctx.strokeRect(cx - cw / 2, cy, cw, chh);
+    var lvl = Math.min(1, last.liters / (last.size * last.cans || 1));
+    sctx.fillStyle = "#ff7ab8";
+    sctx.fillRect(cx - cw / 2 + 4, cy + chh - (chh - 10) * Math.max(0.15, 1 - lvl), cw - 8, (chh - 10) * Math.max(0.15, 1 - lvl));
+    sctx.strokeStyle = "#6b6188"; sctx.lineWidth = 2;
+    sctx.beginPath(); sctx.arc(cx, cy, cw / 2 - 6, Math.PI, 0); sctx.stroke();
+    sctx.fillStyle = "#a9a3bf"; sctx.font = "11px ui-monospace,Consolas,monospace";
+    sctx.textAlign = "center"; sctx.direction = "ltr";
+    sctx.fillText(last.size + " L", cx, cy + chh + 18);
+
+    // drips
+    for (var i = 0; i < drips.length; i++) {
+      var d = drips[i];
+      d.y += dt * 0.35;
+      if (d.y > 1) { d.y = 0; d.x = Math.random(); }
+      var dx = wx + 10 + d.x * (ww - 20);
+      var dy = wy + 6 + d.y * (wh - 12);
+      if (dx > rx) continue;
+      sctx.beginPath(); sctx.arc(dx, dy, d.r, 0, Math.PI * 2);
+      sctx.fillStyle = "rgba(255,180,215,.5)"; sctx.fill();
+    }
+
+    // labels
+    sctx.fillStyle = "#a9a3bf"; sctx.font = "11px ui-monospace,Consolas,monospace";
+    sctx.textAlign = "left";
+    sctx.fillText(last.area.toFixed(1) + " m² × " + last.coats + " coats", wx, wy + wh + 20);
+
+    // floor
+    sctx.fillStyle = "rgba(255,122,184,.06)";
+    sctx.fillRect(0, H - 22, W, 22);
+
+    requestAnimationFrame(drawScene);
+  }
+
+  /* ---------- chart ---------- */
+  var ch = el("chart"), cctx = ch.getContext("2d");
+
+  function sizeChart(){
+    var rect = ch.getBoundingClientRect();
+    var w = Math.max(300, rect.width), h = Math.max(200, rect.height);
+    ch.width = Math.round(w * dpr); ch.height = Math.round(h * dpr);
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawChart(r){
+    var rect = ch.getBoundingClientRect();
+    var w = Math.max(300, rect.width), h = Math.max(200, rect.height);
+    cctx.clearRect(0, 0, w, h);
+    var padL = 50, padR = 14, padT = 16, padB = 32;
+    var plotW = w - padL - padR, plotH = h - padT - padB;
+    var aMax = 120;
+
+    var pts = [], maxL = 0;
+    for (var a = 0; a <= aMax; a += 2) {
+      var L = a * state.coats / state.cov;
+      if (L > maxL) maxL = L;
+      pts.push({ a: a, l: L });
+    }
+    maxL = Math.max(maxL, r.liters) * 1.05;
+
+    cctx.font = "11px ui-monospace,Consolas,monospace";
+    for (var i = 0; i <= 4; i++) {
+      var y = padT + plotH * i / 4;
+      cctx.strokeStyle = "rgba(48,46,61,.9)"; cctx.lineWidth = 1;
+      cctx.beginPath(); cctx.moveTo(padL, y); cctx.lineTo(padL + plotW, y); cctx.stroke();
+      cctx.fillStyle = "#a9a3bf"; cctx.textAlign = "right";
+      cctx.fillText((maxL * (1 - i / 4)).toFixed(1), padL - 6, y + 4);
+    }
+    for (var j = 0; j <= 4; j++) {
+      var x = padL + plotW * j / 4;
+      cctx.fillStyle = "#a9a3bf"; cctx.textAlign = "center";
+      cctx.fillText(String(Math.round(aMax * j / 4)), x, h - 10);
+    }
+
+    cctx.beginPath();
+    pts.forEach(function(pt, idx){
+      var x = padL + plotW * pt.a / aMax;
+      var y = padT + plotH * (1 - pt.l / maxL);
+      if (idx === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+    });
+    cctx.strokeStyle = "#ff7ab8"; cctx.lineWidth = 2.4; cctx.stroke();
+
+    var mx = padL + plotW * Math.min(aMax, r.area) / aMax;
+    var my = padT + plotH * (1 - r.liters / maxL);
+    cctx.beginPath(); cctx.arc(mx, my, 6, 0, Math.PI * 2);
+    cctx.fillStyle = "#6fb7ff"; cctx.fill();
+    cctx.strokeStyle = "#0b0a12"; cctx.lineWidth = 2; cctx.stroke();
+    cctx.fillStyle = "#6fb7ff"; cctx.textAlign = "center";
+    cctx.fillText(r.area.toFixed(0) + " m²  " + r.liters.toFixed(1) + " L", Math.min(w - 84, Math.max(84, mx)), Math.max(18, my - 12));
+  }
+
+  /* ---------- audio ---------- */
+  var ac = null, src = null, gain = null, sndOn = false;
+
+  function startAudio(){
+    if (!ac) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ac = new AC();
+    }
+    if (ac.state === "suspended") ac.resume();
+    if (!src) {
+      var len = ac.sampleRate * 2;
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.3;
+      src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700;
+      gain = ac.createGain(); gain.gain.value = 0;
+      src.connect(lp); lp.connect(gain); gain.connect(ac.destination);
+      src.start();
+    }
+    return true;
+  }
+
+  function blip(freq){
+    if (!sndOn || !ac) return;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(ac.destination);
+    var t = ac.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.05, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    o.start(t); o.stop(t + 0.15);
+  }
+
+  el("snd").addEventListener("click", function(){
+    if (!sndOn) {
+      if (!startAudio()) { this.textContent = "الصوت مش متاح"; return; }
+      sndOn = true; this.classList.add("on"); this.textContent = "صوت: شغّال";
+      gain.gain.setTargetAtTime(0.025, ac.currentTime, 0.5);
+      blip(560);
+    } else {
+      sndOn = false; this.classList.remove("on"); this.textContent = "صوت: مقفول";
+      if (gain) gain.gain.setTargetAtTime(0, ac.currentTime, 0.2);
+    }
+  });
+
+  /* ---------- wiring ---------- */
+  function bind(input, key, parse, labelId, fmt){
+    input.addEventListener("input", function(){
+      state[key] = parse(this.value); paintRange(this);
+      if (labelId) el(labelId).textContent = fmt ? fmt(state[key]) : String(state[key]);
+      render(); blip(340 + Math.random() * 150);
+    });
+  }
+  bind(perEl, "per", function(v){ return parseFloat(v); }, "perV", function(v){ return v.toFixed(1); });
+  bind(hEl, "h", function(v){ return parseFloat(v); }, "hV", function(v){ return v.toFixed(1); });
+  bind(opEl, "op", function(v){ return parseFloat(v); }, "opV", function(v){ return v.toFixed(1); });
+  bind(coEl, "coats", function(v){ return parseInt(v, 10); }, "coV");
+  bind(cvEl, "cov", function(v){ return parseFloat(v); }, "cvV", function(v){ return v.toFixed(1); });
+  bkEl.addEventListener("change", function(){
+    state.can = parseInt(this.value, 10); render(); blip(480);
+  });
+
+  /* ---------- test hook ---------- */
+  window.__dahan = {
+    state: state,
+    cans: CANS.slice(),
+    compute: compute,
+    set: function(per, h, op, coats, cov, canIdx){
+      if (typeof per === "number") state.per = per;
+      if (typeof h === "number") state.h = h;
+      if (typeof op === "number") state.op = op;
+      if (typeof coats === "number") state.coats = coats;
+      if (typeof cov === "number") state.cov = cov;
+      if (typeof canIdx === "number") state.can = canIdx;
+      syncInputs(); render();
+      var r = last;
+      return {
+        area: Number(r.area.toFixed(2)), total: Number(r.total.toFixed(2)),
+        liters: Number(r.liters.toFixed(3)), cans: r.cans,
+        bought: r.bought, extra: Number(r.extra.toFixed(3))
+      };
+    }
+  };
+
+  function size(){ sizeScene(); sizeChart(); render(); }
+  window.addEventListener("resize", size);
+
+  sizeScene(); sizeChart(); syncInputs(); render();
+  requestAnimationFrame(drawScene);
+})();
+</script>
+</body>
+</html>
